@@ -1,0 +1,7 @@
+. ~/src/razni/_myalias
+
+al mmp1 'udevil mount /dev/mmcblk0p1'
+al uup1 'udevil umount /dev/mmcblk0p1'
+al mmsd mmp1
+al uusd uup1
+# vim:ts=4:sw=4:expandtab
