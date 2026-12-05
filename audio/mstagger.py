@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 from __future__ import print_function #,unicode_literals
-''' read/write mp3 tags both ID3v2.3 and ID3v1
+help = ''' read/write mp3 tags both ID3v2.3 and ID3v1
  read:  mstagger.py fname
  write: mstagger.py fname attr1=val attr2=val2 ...
+ write: mstagger.py fname [-|--stdin] ; expecting stdin as attr1=val1.. per line
 '''
 import stagger
 from stagger.id3v1 import Tag1
@@ -35,8 +36,13 @@ def write( fname, valuedict):
 
 if __name__ == '__main__':
     import sys
+    if not sys.argv[1:] or '-h' in sys.argv or '--help' in sys.argv:
+        raise SystemExit( print( help))
     fname = sys.argv[1]
-    valuedict = sys.argv[2:]
+    if sys.argv[2] == '-' or '--stdin' in sys.argv:
+        valuedict = [ a.strip() for a in sys.stdin ]
+    else:     
+        valuedict = sys.argv[2:]
 
     if valuedict: write( fname, valuedict)
 

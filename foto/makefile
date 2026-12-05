@@ -3,10 +3,7 @@ WILD ?= *
 ROOTWILD=$(ROOT)$(WILD)
 
 all: last
-	@echo i6c ? ren6v ? dt2mkv ? datev ? opt ? optjpg ? autorot ?autodate
-
-i: i6c
-v: v6c
+#	@echo i6c ? ren6v ? dt2mkv ? datev ? opt ? optjpg ? autorot ?autodate
 
 PATH_NO_CURDIR = PATH=$${PATH\#.:} PATH=$${PATH/:.:/:}
 
@@ -14,67 +11,68 @@ BIN = $(dir $(MAKEFILE_LIST))
 
 i3c 300: ren3
 	$(MAKE) -f $(MAKEFILE_LIST) images
-i6c 600: ren6
+6 i6c 600: ren6
 	$(MAKE) -f $(MAKEFILE_LIST) images v2d
-pana pan ipan lumix panasonic: renpana
+p pana pan ipan lumix panasonic: renpana
 	$(MAKE) -f $(MAKEFILE_LIST) images v2d
-i530c 530 i53 53 5: ren530
+5 i530c 530 i53 53: ren530
 	$(MAKE) -f $(MAKEFILE_LIST) images v2d
 #i50c i50 50: ren50
 #	$(MAKE) -f $(MAKEFILE_LIST) images
-ins isn: renns
+s son sony sony10 isx: rensonyx4
 	$(MAKE) -f $(MAKEFILE_LIST) images v2d
-ina ian: renna
-	$(MAKE) -f $(MAKEFILE_LIST) images v2d
-sony sony10 isx: rensonyx4
+a sonyava sony-ava isa: rensonyx4ava
 	$(MAKE) -f $(MAKEFILE_LIST) images v2d
 dji8 dji 8 osmo: rendji8
 	$(MAKE) -f $(MAKEFILE_LIST) images v2d
+7 r7 c7: ren7
+	$(MAKE) -f $(MAKEFILE_LIST) images v2d
 
 ALLJPG=$(ROOTWILD).[jJ][pP][gG]
-ALLMVX=$(ROOTWILD).[mM][pPkK][4vV]*
+ALLMVX=$(ROOTWILD).[mM][pPkKoO][4vV]*
 ALLMP4=$(ROOTWILD).[mM][pP]4
 ALL3GP=$(ROOTWILD).3[gG][pP]
 ren3:
 	rename.pl 'y/A-Z/a-z/+s/img_/i3c1/' $(ALLJPG)
 ren6:
-	rename.pl 'y/A-Z/a-z/+s/img_/i6c2/' $(ALLJPG) $(ROOTWILD)[cC][rR]2 $(ROOTWILD)ppm
-	rename.pl 'y/A-Z/a-z/+s/mvi_/v6c2/' $(ROOTWILD)[mM][oO][vV]*
+	rename.pl 'y/A-Z/a-z/+s/img_/i6c3/' $(ALLJPG) $(ROOTWILD)[cC][rR]2 $(ROOTWILD)ppm
+	rename.pl 'y/A-Z/a-z/+s/mvi_/v6c3/' $(ROOTWILD)[mM][oO][vV]*
 	#rename.pl 'y/A-Z/a-z/+s/img_9/i6c09/+s/img_/i6c1/' $(ALLJPG)
 	#rename.pl 'y/A-Z/a-z/+s/mvi_9/v6c09/+s/mvi_/v6c1/' $(ROOTWILD)[mM][oO][vV]*
+ren7:
+	rename.py --lower --ignorecase 7J5A*
+	rename.py 7j5a i7c0 $(ALLJPG) $(ROOTWILD)[cC][rR]2 $(ROOTWILD)ppm
+	rename.py 7j5a v7c0 $(ROOTWILD)[mM][pP]4*
 ren530:
 	rename.pl 'y/A-Z/a-z/+s/img_/i53c0/' $(ALLJPG)
 	rename.pl 'y/A-Z/a-z/+s/mvi_/v53c0/' $(ALLMVX)
 #ren50:
 #	rename.pl 'y/A-Z/a-z/+s/img_/i5c0/' $(ALLJPG)
 #	rename.pl 'y/A-Z/a-z/+s/mvi_/v5c0/' $(ALLMVX)
-#	rename.pl 'y/A-Z/a-z/+s/mvi_/v5c0/' $(ROOTWILD)[mM][oO][vV]*
 renpana:
-	rename.pl 'y/A-Z/a-z/+s/p1360/ipan17/' $(ALLJPG)
-	rename.pl 'y/A-Z/a-z/+s/p1360/vpan17/' $(ALLMVX)
-	rename.pl 'y/A-Z/a-z/+s/p1370/ipan18/' $(ALLJPG)
-	rename.pl 'y/A-Z/a-z/+s/p1370/vpan18/' $(ALLMVX)
-	rename.pl 'y/A-Z/a-z/+s/p1380/ipan19/' $(ALLJPG)
-	rename.pl 'y/A-Z/a-z/+s/p1380/vpan19/' $(ALLMVX)
-	rename.pl 'y/A-Z/a-z/+s/p1390/ipan20/' $(ALLJPG)
-	rename.pl 'y/A-Z/a-z/+s/p1390/vpan20/' $(ALLMVX)
-	rename.pl 'y/A-Z/a-z/+s/p1400/ipan21/' $(ALLJPG)
-	rename.pl 'y/A-Z/a-z/+s/p1400/vpan21/' $(ALLMVX)
-rensn renns:
-	rename.pl 'y/A-Z/a-z/+s/img_/ins_/' $(ALLJPG)
-	rename.pl 'y/A-Z/a-z/+s/vid_/vns_/' $(ALL3GP)
-renan renna:
-	rename.pl 'y/A-Z/a-z/+s/img_/ina_/' $(ALLJPG)
-	rename.pl 'y/A-Z/a-z/+s/vid_/vna_/' $(ALL3GP)
-rensonyx:
-	rename.pl 'y/A-Z/a-z/+s/dsc_/isx_/'  $(ALLJPG)
-	rename.pl 'y/A-Z/a-z/+s,/20,/isx_20,' $(ALLJPG)
-	rename.pl 'y/A-Z/a-z/+s,/20,/vsx_20,' $(ALLMVX)
+	rename.pl 'y/A-Z/a-z/+s/p1410/ipan22/' $(ALLJPG)
+	rename.pl 'y/A-Z/a-z/+s/p1410/vpan22/' $(ALLMVX)
+	rename.pl 'y/A-Z/a-z/+s/p1420/ipan23/' $(ALLJPG)
+	rename.pl 'y/A-Z/a-z/+s/p1420/vpan23/' $(ALLMVX)
+#N=s
+#rennok:
+#	rename.pl 'y/A-Z/a-z/+s/img_/in$N_/' $(ALLJPG)
+#	rename.pl 'y/A-Z/a-z/+s/vid_/vn$N_/' $(ALL3GP)
+#rennok4ava: N=a
+#rennok4ava: rennok
+#rensonyx1:
+#	rename.pl 'y/A-Z/a-z/+s/dsc_/isx_/'  $(ALLJPG)
+#	rename.pl 'y/A-Z/a-z/+s,/20,/isx_20,' $(ALLJPG)
+#	rename.pl 'y/A-Z/a-z/+s,/20,/vsx_20,' $(ALLMVX)
+S=y
 rensonyx4:
-	rename.pl 'y/A-Z/a-z/+s/dsc_/isy_/'  $(ALLJPG)
-	rename.pl 'y/A-Z/a-z/+s/mov_/vsy_/'  $(ALLMVX)
+	rename.pl 'y/A-Z/a-z/+s/dsc_/is$S_/'  $(ALLJPG)
+	rename.pl 'y/A-Z/a-z/+s/mov_/vs$S_/'  $(ALLMVX)
+rensonyx4ava: S=a
+rensonyx4ava: rensonyx4
+
 rendji rendji8:	#DJI_20230729110650_0010_D.LRF
-	rename.pl 'y/A-Z/a-z/+s/dji_/dj8_/'  dji* DJI*
+	rename.pl 'y/A-Z/a-z/+s/dji_/dj8_/'  [dD][jJ][iI]*
 	chmod -x dj8*
 	rename.pl 'y/A-Z/a-z/+s/\.lrf/.1k.mp4/' $(ROOTWILD).[lL][rR][fF]
 	rename.pl 'y/A-Z/a-z/+s/([^k]).mp4/\1.2k.mp4/' $(ROOTWILD).[mM][pP]4
@@ -91,6 +89,8 @@ autodate:
 	jhead -ft $(ROOTWILD).jpg
 autodaterot autorotdate:
 	jhead -autorot -ft $(ROOTWILD).jpg
+jpgdati:
+	find . -type d -exec sh -c 'jhead -ft "{}"/*jpg' \;
 
 OPTs=$(wildcard $(ROOTWILD).jpg)
 OPTes=$(wildcard $(ROOTWILD).jpeg)
@@ -137,12 +137,16 @@ SIZE?=1536x1024
 make_sz: $(OPTs:%.jpg=sz/%.jpg)
 	jhead -autorot sz/*.jpg
 sz/%.jpg: %.jpg
-	~/src/bin/foto/fit2print.py --size=$(SIZE),pixels --djpeg --exifcopy --cjpeg=88 --autooutpfx=sz/sz $<
+	$(BIN)/fit2print.py --size=$(SIZE),pixels --djpeg --exifcopy --cjpeg=88 --autooutpfx=sz/sz $<
 
 optjpg:
 	rename.pl 's/opt$$/jpg/' $(ROOTWILD).opt
 
-images snimki ss ii img:
+renl: ICASE=i
+renl:
+	$(Jall4shell) | rename.py --lower --ignorecase -
+
+images snimki ss ii img: renl
 	$(MAKE) -f $(MAKEFILE_LIST) j2j DEPTH=$(DEPTH)
 	$(MAKE) -f $(MAKEFILE_LIST) j2j_rename DEPTH=$(DEPTH)
 	$(MAKE) -f $(MAKEFILE_LIST) autodaterot
@@ -159,14 +163,14 @@ rensnv:
 	rename.pl 'y/A-Z/a-z/+s/vid_/vns_/' $(ROOTWILD)3[gG][pP]*
 
 v2d v2dt v2date vid2dt mov2dt 3gp2dt:
-	shopt -s nullglob ; for a in $(ROOTWILD).{mov,3gp,mp4} ; do $E $(BIN)/vdater.py $$a ; done
+	shopt -s nullglob ; $E $(BIN)/vdater.py --many $(ROOTWILD).mp4 $(ROOTWILD).3gp $(ROOTWILD).mov
 dt2mkv d2v dt2v:
-	-rename.py --overwrite mov.[.0-9]*.mkv mkv *.mov.*.mkv
-	-rename.py --overwrite 3gp.[.0-9]*.mkv mkv *.3gp.*.mkv
-	-rename.py --overwrite mp4.[.0-9]*.mkv mkv *.mp4.*.mkv
-	$(MAKE) -f $(MAKEFILE_LIST) mkv4dt
-mkv4dt:
-	shopt -s extglob nullglob ; for a in $(ROOTWILD).{mkv,mp4,3gp,mov}; do $E $(BIN)/vdater.py --dt $$a ; done
+	-rename.py --overwrite 'mov.[.0-9]*.mkv' mkv $(ROOTWILD).mov.*.mkv
+	-rename.py --overwrite '3gp.[.0-9]*.mkv' mkv $(ROOTWILD).3gp.*.mkv
+	-rename.py --overwrite 'mp4.[.0-9]*.mkv' mkv $(ROOTWILD).mp4.*.mkv
+	shopt -s nullglob ; $E $(BIN)/vdater.py --dateset --many $(ROOTWILD).mkv $(ROOTWILD).mp4 $(ROOTWILD).3gp $(ROOTWILD).mov
+#mkv4dt:
+#	shopt -s extglob nullglob ; for a in $(ROOTWILD).{mkv,mp4,3gp,mov}; do $E $(BIN)/vdater.py --dt $$a ; done
 dt2avi:
 	for a in $(ROOTWILD).dt  ; do $E $(BIN)/vdater.py $$a $${a%.dt}.avi ; done
 avi4dt:
@@ -186,8 +190,6 @@ view:
 %.ffmpeg.mkv: %.mov
 	ffmpeg -i $< -sameq $@
 
-jpgdati:
-	find . -type d -exec sh -c 'jhead -ft "{}"/*jpg' \;
 videodati dati dates:
 	echo use: make dt2mkv
 	# export TZ=EEST && for a in `find . -name \*.dt` ; do F=`dirname $$a`/`basename $$a .dt`.mkv ; test -e $$F && $$E touch -c -d `cat $$a` $$F $$a || echo $$F '??' ; done
@@ -201,6 +203,8 @@ optall:
 #	for a in $(ROOT)*.png; do echo "$$a" ; convert -quality 90 "$$a" "$$a.jpg" ; done
 p2j png2jpg:
 	find . -name \*.png -exec convert -quality 90 -verbose "{}" "{}.jpg" \;
+%.png.jpg: %.png
+	convert -quality 90 -verbose $< $@
 
 ren-mkv-dt:
 	$(PATH_NO_CURDIR) find . -name "*.mkv" -execdir rename.py --overwrite '\.[^/]*mkv$' '.mkv' {} +
@@ -212,22 +216,29 @@ video-vse:
 LAST ?= 1
 LAST_ONLY_FILENAME = | sed -E "s,(.*/)(.*),\2 \t: \1\2,"
 last posledni:
+#	@find . -name i3c\*.jpg $(LAST_ONLY_FILENAME) | sort | uniq | tail -$(LAST)
 	@find . -name i6c\*.jpg $(LAST_ONLY_FILENAME) | sort | uniq | tail -$(LAST)
 	@find . -name v6c\*.mkv $(LAST_ONLY_FILENAME) | sort | uniq | tail -$(LAST)
 	@find . -name i53c\*.jpg $(LAST_ONLY_FILENAME) | sort | uniq | tail -$(LAST)
 	@find . -name v53c\*.mkv $(LAST_ONLY_FILENAME) | sort | uniq | tail -$(LAST)
-	@find . -name ipan\*.jpg $(LAST_ONLY_FILENAME) | sort | uniq | tail -$(LAST)
-	@find . -name vpan\*.mkv $(LAST_ONLY_FILENAME) | sort | uniq | tail -$(LAST)
-	@find . -name ina\*.jpg $(LAST_ONLY_FILENAME) | sort | uniq | tail -$(LAST)
-	@find . -name vna\*.[3m][gk][pv] $(LAST_ONLY_FILENAME) | sort | uniq | tail -$(LAST)
+#	@find . -name *ipan\*.jpg $(LAST_ONLY_FILENAME) | sort | uniq | tail -$(LAST)
+#	@find . -name vpan\*     $(LAST_ONLY_FILENAME) | sort | uniq | tail -$(LAST)
+#	@find . -name ina\*.jpg $(LAST_ONLY_FILENAME) | sort | uniq | tail -$(LAST)
+#	@find . -name vna\*.[3m][gk][pv] $(LAST_ONLY_FILENAME) | sort | uniq | tail -$(LAST)
 #	@find . -name ins\*.jpg $(LAST_ONLY_FILENAME) | sort | uniq | tail -$(LAST)
 #	@find . -name vns\*.[3m][gk][pv] $(LAST_ONLY_FILENAME) | sort | uniq | tail -$(LAST)
-	@find . -name isx\*.jpg $(LAST_ONLY_FILENAME) | sort | uniq | tail -$(LAST)
-	@find . -name vsx\*.[3m][gkp][pv4] $(LAST_ONLY_FILENAME) | sort | uniq | tail -$(LAST)
+#	@find . -name isx\*.jpg $(LAST_ONLY_FILENAME) | sort | uniq | tail -$(LAST)
+#	@find . -name vsx\*.[3m][gkp][pv4] $(LAST_ONLY_FILENAME) | sort | uniq | tail -$(LAST)
+	@find . -name isa\*.jpg $(LAST_ONLY_FILENAME) | sort | uniq | tail -$(LAST)
+	@find . -name vsa\*.[3m][gkp][pv4] $(LAST_ONLY_FILENAME) | sort | uniq | tail -$(LAST)
 	@find . -name isy\*.jpg $(LAST_ONLY_FILENAME) | sort | uniq | tail -$(LAST)
 	@find . -name vsy\*.[3m][gkp][pv4] $(LAST_ONLY_FILENAME) | sort | uniq | tail -$(LAST)
-	@find . -name dj\*.jpg $(LAST_ONLY_FILENAME) | sort | uniq | tail -$(LAST)
-	@find . -name dj\*.mkv $(LAST_ONLY_FILENAME) | sort | uniq | tail -$(LAST)
+	@find . -name dj8\*.jpg $(LAST_ONLY_FILENAME) | sort | uniq | tail -$(LAST)
+	@find . -name dj8\*.m[kp][v4] $(LAST_ONLY_FILENAME) | sort | uniq | tail -$(LAST)
+#	@find . -name dji\*.jpg $(LAST_ONLY_FILENAME) | sort | uniq | tail -$(LAST)
+#	@find . -name dji\*.m[kp][v4] $(LAST_ONLY_FILENAME) | sort | uniq | tail -$(LAST)
+	@find . -name i7c\*.jpg $(LAST_ONLY_FILENAME) | sort | uniq | tail -$(LAST)
+	@find . -name v7c\*.mkv $(LAST_ONLY_FILENAME) | sort | uniq | tail -$(LAST)
 
 last_args:
 	@find . -name $(ARGS) $(LAST_ONLY_FILENAME) | sort | uniq | tail -$(LAST)
@@ -253,7 +264,7 @@ Jallsfx=jpg.r[lmhv]
 DEPTH=1
 JEXT=jpg
 JNOLINKS = -o -type l -prune
-Jall4shell = find $(ROOT) $(if $(DEPTH),-maxdepth $(DEPTH)) -name '*.$(Jallsfx)*' -prune $(JNOLINKS) -o -name '$(WILD).$(JEXT)' -print
+Jall4shell = find $(ROOT) $(if $(DEPTH),-maxdepth $(DEPTH)) -name '*.$(Jallsfx)*' -prune $(JNOLINKS) -o -$(ICASE)name '$(WILD).$(JEXT)' -print
 #no symlinks
 
 
@@ -288,15 +299,19 @@ fcdir cmp:
 fc.: fcdir
 fc.: ARGS0=.
 
-HALF = /[24]/[^/]+$$|
-apply apply-changes ap.:		# [24]/|
-	~/src/bin/foto/apply-changes2.py --nosym -x '($(HALF)/index|opis|избор|izbor|_keeper|DICOM$(EXCL))' $(ARGS) $(AA) $(if $Y,-y)
+HALF = /[234]/[^/]+$$|
+apply apply-changes ap.:
+	$(BIN)/apply-changes2.py --nosym -x '($(HALF)/index|opis|избор|izbor|_keeper|DICOM$(EXCL))' $(ARGS) $(AA) $(if $Y,-y)
 
-FIND_ALL_JPG = find . -name del -prune -o -name \*.jpg
-#FIND_ALL_JPG_EXECDIR = $(PATH_NO_CURDIR) $(FIND_ALL_JPG) -execdir
-FIND_ALL_JPG_EXECDIR_PWD = $(PATH_NO_CURDIR) $(FIND_ALL_JPG) -execdir pwd {} +
+_FIND_ALL_JPG = find . -name del -prune -o -name copy -prune -o -name \*.jpg -type f
+FIND_ALL_JPG = $(_FIND_ALL_JPG) -print
+FIND_ALL_JPG_EXECDIR_PWD = $(PATH_NO_CURDIR) $(_FIND_ALL_JPG) -execdir pwd {} +
 #pwd args would be ignored
 PARALLEL_MAKE_CWD = parallel make -f $(MAKEFILE_LIST) -C {}
+
+_all:
+	$(FIND_ALL_JPG_EXECDIR_PWD)
+
 
 all_autorot all-autorot autorot-all:
 	$(FIND_ALL_JPG_EXECDIR_PWD) | $(PARALLEL_MAKE_CWD) autorot
@@ -306,7 +321,7 @@ all-ix all_ix all_index ix-all:
 	$(FIND_ALL_JPG_EXECDIR_PWD) | $(PARALLEL_MAKE_CWD) ix
 #	$(FIND_ALL_JPG_EXECDIR) bash -c "test -f index.html || make -f $(MAKEFILE_LIST) ix && false  " {} +
 
-del-ix del_ix del_index ix-del:
+del-ix del_ix del_index ix-del delix:
 	find . -name index.html -delete
 all_autodate all-autodate autodate-all:
 	$(FIND_ALL_JPG_EXECDIR_PWD) | $(PARALLEL_MAKE_CWD) autodate
@@ -319,12 +334,25 @@ find_sizes:
 
 vid-autorot:	#e.g. ARGS="-w 720"
 	for a in $(ROOTWILD)$(EXT) ; do menc2hb "$$a" $(ARGS) ; done
+
+HFLIP=0
 vid-rot:		#e.g. EXT=sgp ROT=90
-	for a in $(ROOTWILD)$(EXT) ; do menc2hb "$$a" --rotate $(ROT) $(ARGS) ; done
+	for a in $(ROOTWILD)$(EXT) ; do menc2hb "$$a" --rotate="angle=$(ROT):hflip=$(HFLIP)" $(ARGS) ; done
 
 
-relink:
-	shopt -s nullglob ; for x in *.jpg *.mkv; do find /snimki/ -name del -prune -o -type f -name "$$x" -exec ln -sfv {} . \; ; done
+OVER=
+PFX=
+SFX=
+relink:	SYM=s
+relink:		#for broken symlinks in .
+	shopt -s nullglob ; for x in *.jpg *.mkv *.mp4; do \
+		$(if $(OVER),,test ! -e "$$x" && echo "$$x" && ) name=$${x%%.???} && ext="$${x##*.}" && find /snimki/ -regex '/(del|copy)$$' -prune -o \
+			-type f -name "$(_Ww)$${name$(if $(PFX),##*-)$(if $(SFX),%-*)}$(_Ww).$$ext" \
+			-exec $E ln -$(SYM)fv {} "./$$x" \; ; done
+#	shopt -s nullglob ; for x in *.jpg *.mkv; do find /snimki/ -name del -prune -o -name copy -prune -o -name [24] -prune -o -type f -name "$(_Ww)$$x" -exec ln -$(SYM)fv {} "./$$x" \; ; done
+relink.wild: relink-wild
+relink-wild: _Ww=*
+relink-wild: relink	#search for *name
 
 #www.*: виж ix , relink
 #www.1:
@@ -338,5 +366,31 @@ relink:
 #		а.сътвори подпапка ./www
 #		е.сътвори съотв.папка под /www
 #		ж.symlink ./www/* към съотв.папка под /www
+
+crw00xxx2date: #тези crw00467-00674 си нямат дата/време, трябва да е между 2004.05.(03-19) , напр. :
+	find . -name crw* -type f -print | parallel touch -t 2004050'{= s/.*0(\d)(\d)(\d).*/$${1}1$${2}4$${3}/ =}' {}
+
+#тези нямат номера, само дата/време : ./път/ейре/атлон/i6c_20140111-165303.jpg .. ./път/полет/истанбул/i6c_20140203-203111.jpg
+#  м/у 2014.1.4=удома1/i6c06801.jpg и 2014.2.4=удома1/i6c0685x-20140204-105008.jpg , 2014.2.8=удома1/i6c06864.jpg
+i6c_dated2num:
+	python -c 'import sys; print( *( f"rename.py i6c. i6c{i:05d}- {f}" for i,f in zip( range( 6805, 7777), sys.stdin ) ))'
+
+R ?= ./
+idatetime idate itime idt:
+	jhead -ni%y%m%d-%H%M%S--%f $R*.jpg
+
+#touch -t YYYYMMDDHHMM ./*
+
+NO234 = | grep -v '\.[234].jpg'
+findall find-all:
+	$(FIND_ALL_JPG) $(NO234)
+count:
+	$(FIND_ALL_JPG) $(NO234) | wc -l
+
+find-links2snimki:
+	cd /home && find . -path './share/snimki' -prune -o -name \*jpg -type l -print | parallel "test -e {} && echo -n OK: ; echo -n '{} :: ' ; realpath -Lm {}" | grep /snimki/
+
+heic2jpg heic:
+	parallel heif-convert --with-exif {} {}.jpg ::: *.heic
 
 # vim:ts=4:sw=4:noexpandtab

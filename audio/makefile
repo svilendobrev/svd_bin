@@ -1,5 +1,4 @@
-#
-XXX wtf.. targets (like filenames) cannot have space AND colon, errors like:
+# XXX wtf.. targets (like filenames) cannot have space AND colon, errors like:
 #	missing target pattern.
 #	multiple target patterns.
 #	target pattern contains no `%'.
@@ -9,7 +8,7 @@ XXX wtf.. targets (like filenames) cannot have space AND colon, errors like:
 
 all: mp3 flac
 
-# XXX see above - no : in filenames
+# XXX see above - avoid ":" in filenames
 #_WILDS=$(wildcard $(WILD))	#does not accept multiple patterns - *.x *.y XXX
 #_WILDS=$(shell shopt -s nullglob && ls -1d ./$(WILD) && shopt -u nullglob)
 _WILDS=$(shell shopt -s nullglob && ls -1d $(WILD) && shopt -u nullglob)
@@ -155,7 +154,7 @@ tags:
 
 %.ac3: %.wav
 	aften $< $@
-%.avi.wav: %.avi
+%.mp.wav: %
 	mplayer -vc null -vo null -ao pcm:fast:file="$@" "$<"
 #	mp2wav $< $@
 
@@ -198,6 +197,14 @@ orgaudio:
 
 %.soxcut.wav: %.wav
 	sox "$<" "$@" trim =$(FROM) =$(TO)
+
+#type=t linear
+#type=l logarithmic
+#TO=end-cut
+LEN=5
+LENFADEIN=0
+%.fadeout.wav: %
+	sox $< $@ fade t $(LENFADEIN) $(TO) $(LEN)
 
 #.raw+.cue -> wav
 # $bchunk .raw .cue -w xyz

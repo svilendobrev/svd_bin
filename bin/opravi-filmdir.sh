@@ -1,1 +1,0 @@
-../video/opravi-filmdir.sh

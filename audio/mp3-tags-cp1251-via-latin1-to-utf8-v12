@@ -1,0 +1,4 @@
+#!/bin/sh
+mkdir -p out
+cp -L "$1" out/
+meyeD3 "$1" | encodec.py utf8 latin1 | encodec.py cp1251 utf8 | perl -ne 'print if s/(original )?(title|artist|album): /\2=/' | mstagger out/"$1" --stdin

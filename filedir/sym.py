@@ -2,13 +2,13 @@
 from __future__ import print_function
 
 from svd_util import optz
-import os
+import os, shutil
 from os.path import *
 issymlink = islink
 
 optz.description( 'move/link real-source-of-symlink into elsewhere')
 optz.bool( 'mv', help='do move, default is (hard)link')
-#optz.bool( 'cp', help='do copy, default is (hard)link')
+optz.bool( 'cp', help='do copy, default is (hard)link')
 optz.bool( 'fake',    '-n', help='do nothing')
 optz.bool( 'deldest', '-f', help='delete destname before acting')
 optz.bool( 'quiet', '-q', )
@@ -27,7 +27,7 @@ if not optz.absshow:
         raise RuntimeError( 'last arg must be dir')
 func = os.link
 if optz.mv: func = os.rename
-#elif optz.cp: func = copytree  TODO from cp_filtered.py
+elif optz.cp: func = shutil.copy2       #copytree  TODO from cp_filtered.py
 
 for a in args:
     if not issymlink( a):

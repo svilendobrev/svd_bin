@@ -164,8 +164,9 @@ class Node:
             me.levels = []
             import re
             me.re_search = re.compile( me.regex, re.I)
+        name_only = False
         def enter( me, o, pfx):
-            if o.NAME and me.re_search.search( o.NAME ) or o.URL and me.re_search.search( o.URL):
+            if o.NAME and me.re_search.search( o.NAME ) or not me.name_only and o.URL and me.re_search.search( o.URL):
                 for level,p in enumerate( me.levels[1:]):
                     print( level*' '*me.indent, p.NAME)
                 super().enter( o, pfx)
@@ -174,6 +175,21 @@ class Node:
         def leave( me, o, pfx):
             me.levels.pop()
 
+    class bgn2eur( searcher):
+        def __init__( me, regex= r'=(\d+)$', **kargs):
+            super().__init__( regex= regex, **kargs)
+        dosave = False
+        def enter( me, o, pfx):
+            if m:=(o.NAME and me.re_search.search( o.NAME )):
+                if not me.dosave:
+                    for level,p in enumerate( me.levels[1:]):
+                        print( level*' '*me.indent, p.NAME)
+                bgn = int( m.group(1))
+                eur = (bgn+1)//2
+                name = o.NAME[ :m.start()] + f'={eur}e'
+                if me.dosave: o.NAME = name
+                else: print( o.NAME, '\n ->', name, '\n')
+            me.levels.append( o)
 
 
 import datetime
@@ -454,6 +470,8 @@ optz.bool( 'nosort',    help= 'dont sort items' )
 optz.bool( 'weird_order', help= 'sort: first non-letter-digit, then digit, then letter-non-ascii/cyrrillic, then letter/ascii/lat last' )
 optz.bool( 'age_order', help= 'sort by -when,name' )
 optz.text( 'search', '-s',  help= 'search regex, matches shown with /tree/path' )
+optz.text( 'name_search',   help= 'search regex in name only, matches shown with /tree/path' )
+optz.count( 'bgn2eur',  help= 'one: read-only, two+: save')
 optz.bool( 'abcd', )
 options,args = optz.get()
 
@@ -506,11 +524,18 @@ for a in args:
             skip.parent.items.remove( skip)
         else: print( 'cannot find+skip', options.skip)
 
-    if options.search:
-        s = Node.searcher( regex= options.search)
+    if options.search or options.name_search:
+        s = Node.searcher( regex= options.search or options.name_search, name_only= bool( options.name_search))
         root.dump( dumper= s)
-    else:
-        o = getattr( io, options.output )
-        o.save( root, options)
+        continue
+
+    if options.bgn2eur:
+       dosave = options.bgn2eur>1
+       s = Node.bgn2eur( dosave= dosave)
+       root.dump( dumper= s)
+       if not dosave: continue
+
+    o = getattr( io, options.output )
+    o.save( root, options)
 
 # vim:ts=4:sw=4:expandtab

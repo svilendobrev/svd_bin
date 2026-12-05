@@ -22,7 +22,8 @@ title= instead-of-input-file-name
 '''
 
 from cutter import Cutter
-from svd_util import optz, struct, eutf
+from svd_util import optz, eutf
+from svd_util.dicts import DictAttr
 
 optz.usage( '''%prog cutfile
  cutfile can be - for stdin
@@ -53,7 +54,7 @@ options,args = optz.get()
 class Cutter( Cutter):
 
     def add2toc( me, **item):
-        item = struct.DictAttr( item, album= options.album )
+        item = DictAttr( item, album= options.album )
         me.toc.append( item)
 
     def save( me):
@@ -84,7 +85,7 @@ class Cutter( Cutter):
             pause = not item.nopause and 2 or 0
             src = item.src
 
-            yield struct.DictAttr(
+            yield DictAttr(
                 album   = album,
                 title   = title,
                 pause   = pause,
@@ -101,7 +102,7 @@ class Cutter( Cutter):
             ssize = item.size + pause
             groupsize += ssize
 
-        yield struct.DictAttr(
+        yield DictAttr(
             groupsize   = groupsize,
             )
 

@@ -21,7 +21,7 @@ def run( *parse_args):
     optz.bool( 'funcsubst', help= 'subst is a func to eval( m=match)')
     optz.str(  'movepath',  help= 'rename and move into')
     optz.bool( 'mkdirs',    '-p',   help= 'make missing dirs in target path')
-    optz.bool( 'insymlink', help= 'rename inside symlinks (text it points to), ignore non-symlinks')
+    optz.bool( 'insymlink', '-s',   help= 'rename inside symlinks (text it points to), ignore non-symlinks')
     optz.bool( 'outsymlink', help= 'if --insymlink, also rename/cmd actual symlinked-path')
     optz.bool( 'thesymlink', help= 'if --insymlink, also rename/cmd the symlink itself')
     optz.bool( 'allsymlink', help= '--insymlink --outsymlink --thesymlink together')

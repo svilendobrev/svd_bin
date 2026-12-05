@@ -7,4 +7,5 @@
 _f="-name $1" ; shift
 for a in "$@"; do _f="$_f -o -name $a"; done
 #echo "$_f"
+set -x
 find . -follow \( -type f -o -type d \) \( $_f \)

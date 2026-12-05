@@ -12,6 +12,9 @@ optz,argz = optz.get()
 #if opt('-icp866', '-i=cp866'): ienc = 'cp866'
 #if opt('-outf8', '-o=utf8'): oenc = 'utf8'
 
+#maybe, from ren-latenc2cyrenc.py
+#def f_l2c(x): return ''.join( chr(ord( c)) for c in a.decode('utf8')).decode('cp1251')
+
 for x in argz:
     dir,x = os.path.split( x)
     fn = x.decode( optz.ienc)

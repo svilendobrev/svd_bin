@@ -19,12 +19,12 @@ $rm /usr/share/owncloud/i18n/
 dellocale /usr/share/gitk/lib/msgs/
 dellocale /usr/share/git-gui/lib/msgs/
 
-dellocale /usr/share/tuxpaint/locale/ '' .ttf
-dellocale /usr/share/tuxpaint/locale/ '' _docs
-$rm /usr/share/tuxpaint/fonts/locale/
-find /usr/share/tuxpaint/ -type d -exec dellocale {} '*_desc_' .ogg '.*_' \;
-
-$rm /usr/share/etr/music/{freez,calm,spun,start1,options1}*.ogg
+#dellocale /usr/share/tuxpaint/locale/ '' .ttf
+#dellocale /usr/share/tuxpaint/locale/ '' _docs
+#$rm /usr/share/tuxpaint/fonts/locale/
+#find /usr/share/tuxpaint/ -type d -exec dellocale {} '*_desc_' .ogg '.*_' \;
+#
+#$rm /usr/share/etr/music/{freez,calm,spun,start1,options1}*.ogg
 
 
 P=/usr/bin/
@@ -59,6 +59,7 @@ $rm $P/site-packages/*/tests/
 $rm $P/site-packages/*/*/tests/
 $rm $P/site-packages/*/*/*/tests/
 $rm $P/site-packages/*/*/*/*/tests/
+$rm $P/site-packages/*/*/*/*/*/tests/
 $rm $P/site-packages/*/SelfTest/
 #$rm $P/site-packages/bzrlib/plugins/*/test*
 #$rm $P/site-packages/numpy/*/tests
@@ -88,7 +89,7 @@ dellocale /usr/share/qt5/translations/  '' .qm '.*_'
 dellocale /usr/share/qt6/translations/  '' .qm '.*_'
 dellocale /usr/share/qt/translations/  '' .qm '.*_'
 
-dellocale /usr/share/skype/lang/ skype_
+#dellocale /usr/share/skype/lang/ skype_
 
 dellocale /usr/share/opera/locale/
 #$rm [acdf-z]* b[a-fh-z] e[a-mo-z]
@@ -162,11 +163,11 @@ $rm $P/{nvidia,amdgpu,radeon}
 # $rm $P/{libertas,carl9170fw,mwl*,moxa,vxge,qed,cxgb4,ueagle-atm}
 # $rm $P/{myri*,phan*,ct*fw*,qat*,cbfw*,s5*} #iwlwifi*=intel  i2400*,i6050*=?
 # # $rm $P/brcm
-# 
-P=/usr/lib*/dri
-$rm $P/r*		#radeon 
-$rm $P/nouv* 	#nvidia??
-$rm $P/zink*
+ 
+#P=/usr/lib*/dri
+#$rm $P/r*		#radeon 
+#$rm $P/nouv* 	#nvidia??
+#$rm $P/zink*
 
 $rm /usr/share/help/*
 

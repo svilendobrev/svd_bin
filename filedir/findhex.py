@@ -1,3 +1,4 @@
+'''нещо като разделяне на картинки по ../Exif  от един слят блок?'''
 import sys
 igla = bytes( [0xFF,0xD8,0xFF,0xE1,0x6B,0xFE, ]+ [ord(x) for x in 'Exif'] ) #.fromhex
 #igla = bytes( 'Canon'.encode('ascii'))

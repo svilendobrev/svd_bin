@@ -8,4 +8,5 @@ echo $ELAPSED_DAYS_FROM..$ELAPSED_DAYS_TO days-ago
 #set -x
 TYPE=${TYPE:-f}
 FORMAT=${FORMAT:-"%T+ %p"}
+set -x
 find . -daystart -type $TYPE -mtime -$ELAPSED_DAYS_FROM -mtime +$ELAPSED_DAYS_TO -printf "$FORMAT\n" "$@"
