@@ -128,7 +128,12 @@ autocmd FileType java let java_allow_cpp_keywords=1
 autocmd FileType javascript setl tabstop=4 shiftwidth=4 expandtab
 autocmd FileType javascript setl suffixesadd=.js
 
-autocmd BufEnter opis*    setl ts=4 sw=4 expandtab ignorecase nosmartcase
+" avoid opis*.py
+autocmd BufEnter opis* {
+ if &ft != 'python' 
+  setl ts=4 sw=4 expandtab ignorecase nosmartcase 
+ endif
+ }
 autocmd BufEnter dodo.py  setl makeprg=~/.local/bin/doit
 
 "autocmd BufNewFile,BufRead *.as		setf actionscript

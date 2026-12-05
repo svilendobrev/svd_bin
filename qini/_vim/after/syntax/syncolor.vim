@@ -3,6 +3,11 @@
 "linux console (man console_codes) and KDE's konsole can change color-mapping 
 "  (blue -> something lighter?)
 
+"vim has these by default, nvim does not
+hi! link Function Identifier
+hi! link Operator Statement
+hi! link String   Constant
+
 if &t_Co >= 8
     "no blue on black, please
     hi Statement    cterm=none ctermfg=brown
@@ -15,8 +20,9 @@ if &t_Co >= 8
 
     hi Search       cterm=none ctermfg=black ctermbg=gray	"all matching
     hi IncSearch    cterm=none ctermfg=black ctermbg=brown	"incr.search OR current for s///c
+    hi CurSearch    cterm=none ctermfg=black ctermbg=brown	"incr.search OR current for s///c
 
-    hi SearchCurrent cterm=none ctermfg=black ctermbg=brown	"using searchant, match-under-cursor
+    "hi SearchCurrent cterm=none ctermfg=black ctermbg=brown	"using searchant, match-under-cursor
 
     hi DiffText     cterm=none ctermfg=black ctermbg=darkred
     hi DiffChange   cterm=none ctermfg=black ctermbg=darkmagenta

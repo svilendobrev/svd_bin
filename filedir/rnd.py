@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 #$Id: rnd.py,v 1.4 2008-01-07 09:05:34 sdobrev Exp $
 from __future__ import print_function
-
+'random-shuffle input-filenames - if many - or files-inside-input-dir-or-. if one/zero'
 import os.path,sys
 import random
 random.seed()

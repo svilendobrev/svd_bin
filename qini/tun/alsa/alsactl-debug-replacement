@@ -1,0 +1,7 @@
+#!/bin/sh
+date --iso=ns >> /home/tmp/xxalsactl
+echo xxalsactl "$@" >> /home/tmp/xxalsactl
+#$PPID
+pstree -s -pl $$ >> /home/tmp/xxalsactl
+alsactl_ "$@"
+alsactl_ -f /home/tmp/xxasnd.$$ store

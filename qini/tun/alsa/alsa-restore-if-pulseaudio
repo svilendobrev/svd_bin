@@ -1,0 +1,25 @@
+#!/bin/sh
+
+#XXX either run this at startup e.g. openbox/autostart
+# or see also  https://wiki.archlinux.org/index.php/PulseAudio , section: ALSA/dmix without grabbing hardware device
+# or just uninstall pulseaudio
+
+restore_alsa() {
+ #cant lock /var/lib so link it elsewhere
+ ln -sf /var/lib/alsa/asound.state /tmp/
+ alsactl -f /tmp/asound.state restore
+}
+restore_alsa_if_pulseaudio() {
+ pidof pulseaudio > /dev/null && restore_alsa
+}
+
+restore_alsa_wait_for_pulseaudio() {
+ #wait to appear
+ while [ -z "$(pidof pulseaudio)" ]; do sleep 0.5 ; done
+ restore_alsa
+}
+
+restore_alsa_wait_for_pulseaudio &
+#restore_alsa_if_pulseaudio
+
+# vim:ts=4:sw=4:expandtab

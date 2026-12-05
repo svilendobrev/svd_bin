@@ -4,8 +4,8 @@
 #and make sure it's called instead of original (in path or else)
 
 echo "$# parameters"
-echo ":: $@ ::"
-for a in "$@"; do  echo :"$a"; done
+echo ":: $@ ::" >>/home/tmp/sayparmsss
+for a in "$@"; do  echo :"$a" >>/home/tmp/sayparmsss; done
 
 #!/bin/tcsh
 #while ($#argv > 0)

@@ -1,0 +1,9 @@
+#!/bin/sh
+# sudo iw  wlp0s20f3 survey dump  -------nothing, depends on chipset
+if [ -z "$1" ] ; then 
+ sudo iw dev
+ echo Interface ??
+ #e.g. wlp3s0  wlp0s20f3 
+else
+ sudo iw dev $1 scan | grep -E -e SSID -e freq -e utilisation -e channel: -e width -e '\(on'
+fi
