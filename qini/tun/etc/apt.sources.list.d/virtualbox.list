@@ -1,5 +1,0 @@
-deb http://download.virtualbox.org/virtualbox/debian quantal contrib non-free
-deb http://download.virtualbox.org/virtualbox/debian raring contrib non-free
-
-#deb http://download.virtualbox.org/virtualbox/debian squeeze contrib non-free
-#deb http://download.virtualbox.org/virtualbox/debian lenny contrib non-free

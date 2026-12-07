@@ -1,3 +1,0 @@
-deb http://ftp.bg.debian.org/debian experimental main contrib non-free
-#deb-src http://ftp.au.debian.org/debian experimental main contrib non-free
-#deb http://http.us.debian.org/debian experimental main contrib non-free
