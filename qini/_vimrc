@@ -639,9 +639,12 @@ imap  <c-T> <c-o><c-T>
 "vim keys: c-p/prev c-n/next c-t/tag-back, c-]/tag-find, c-o, c-v, c-x/expand, c-k/digraph
 "   c-h,c-m,c-s/c-q, c-c
 
+function! PARA()
 "reformat paragraph
-"noremap <c-_> gqap
-"inoremap <c-_> <c-o>gqap
+noremap <c-_> gqap
+inoremap <c-_> <c-o>gqap
+endf
+command! PARA call PARA()
 
 "ALt-w -> next window
 map <esc>w <c-w><c-w>
